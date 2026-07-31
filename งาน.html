@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รมว.ดีอี ให้อำนาจ เจ้าหน้าที่ขอศาลสั่งลบข้อมูลคอม - เว็บพนันทันที</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b132b;
+            --card-bg: #1c2541;
+            --accent-cyan: #00f5d4;
+            --accent-gold: #ffd166;
+            --text-main: #edf2f4;
+            --text-sub: #8d99ae;
+            --danger-tag: #ef233c;
+            --border-color: #3a506b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1c2541 0%, #0b132b 100%);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 245, 212, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--danger-tag);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .header-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        /* สไตล์สำหรับรูปที่กดได้ */
+        .clickable-img {
+            cursor: zoom-in;
+        }
+        
+        .clickable-img:hover {
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.4);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .meta-info {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-cyan);
+        }
+
+        .news-h2 { color: var(--accent-cyan); }
+        .law-h2 { color: var(--accent-gold); }
+        .summary-h2 { color: #4cc9f0; }
+
+        p {
+            margin-bottom: 15px;
+            color: #d1d5db;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        li::before {
+            content: "➔";
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+        }
+
+        .grid-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .cat-card {
+            background-color: rgba(11, 19, 43, 0.6);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 12px 15px;
+            border-radius: 6px;
+        }
+
+        .cat-card h3 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .law-highlight {
+            background-color: rgba(255, 209, 102, 0.1);
+            border: 1px solid var(--accent-gold);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.1) 0%, rgba(0, 245, 212, 0.05) 100%);
+            border: 1px dashed var(--accent-cyan);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* เพิ่ม CSS สำหรับแกลเลอรีรูปภาพ */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .image-gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 245, 212, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+        
+        /* -------------------------------------
+           CSS สำหรับ Popup (Modal) ขยายรูปภาพ 
+           ------------------------------------- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            padding-top: 30px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--danger-tag);
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            body { padding: 10px; }
+            section { padding: 18px; }
+            .image-gallery img { height: 200px; }
+            .close-btn { right: 20px; top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <span class="badge">ประกาศด่วนที่สุด</span>
+        <!-- อัปเดตรูปภาพที่ 1 เป็นรูปภาพปกหลัก -->
+        <img src="https://scontent.fbkk12-3.fna.fbcdn.net/v/t1.15752-9/756332937_1372004334489827_9066979458915477827_n.png?_nc_cat=102&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=XL_9JnsJt4gQ7kNvwGFFJVq&_nc_oc=AdqzgKxBB9b_WXCI6iEQVUlXR72fIDOR5U_6BNK762ty1FsLvHAoV0o3l7_EtvSmNUIpXar1Bj4NSiKBvJUu-5QZ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbkk12-3.fna&_nc_ss=7a22e&oh=03_Q7cD6AHmXP5jOSj50L3heG3iA-aeKxBmExzV_NUv3IhtHMTXPQ&oe=6A94617A" alt="รมว.ดีอี แถลงข่าว" class="header-image clickable-img">
+        <h1>รมว.ดีอี ให้อำนาจ เจ้าหน้าที่ขอศาลสั่งลบข้อมูลคอม - เว็บพนันได้ทันที</h1>
+        <div class="meta-info">
+            <span>ที่มา: Nation TV</span> | <span>ประกาศราชกิจจานุเบกษา (บังคับใช้แล้ว)</span>
+        </div>
+    </header>
+
+    <!-- 1. เนื้อหาข่าว -->
+    <section id="news-content">
+        <h2 class="news-h2">📰 เนื้อหาข่าว</h2>
+        <p>
+            <strong>นายไชยชนก ชิดชอบ</strong> รัฐมนตรีว่าการกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (ดีอี) ได้ลงนามในประกาศกระทรวงฯ ฉบับด่วนที่สุด ยกระดับการปราบปรามอาชญากรรมทางเทคโนโลยีและภัยไซเบอร์อย่างเด็ดขาด โดยมอบอำนาจให้พนักงานเจ้าหน้าที่สามารถรวบรวมหลักฐานและยื่นคำร้องต่อศาลเพื่อขอคำสั่งระงับการทำให้แพร่หลาย หรือลบข้อมูลคอมพิวเตอร์ที่ผิดกฎหมายออกจากระบบได้ทันที
+        </p>
+        <p><strong>4 หมวดหมู่ภัยคุกคามทางไซเบอร์ที่ต้องจัดการเร่งด่วน:</strong></p>
+        <div class="grid-categories">
+            <div class="cat-card">
+                <h3>1. ภัยความมั่นคงและสถาบันหลัก</h3>
+                <p style="font-size: 0.88rem;">เนื้อหาหมิ่นประมาท ด้อยค่า อาฆาตมาดร้ายต่อสถาบันพระมหากษัตริย์ และเนื้อหาที่พาดพิงทำลายศาสนาพุทธ</p>
+            </div>
+            <div class="cat-card">
+                <h3>2. อบายมุขและสินค้าผิดกฎหมาย</h3>
+                <p style="font-size: 0.88rem;">เว็บพนันออนไลน์, การเสนอขายอาวุธปืนเถื่อน, บุหรี่ไฟฟ้า, บารากู่ และน้ำยาเติม</p>
+            </div>
+            <div class="cat-card">
+                <h3>3. ภัยสังคม เศรษฐกิจ และสาธารณสุข</h3>
+                <p style="font-size: 0.88rem;">การค้าช่อดอกกัญชา/กระท่อมผิดกฎหมาย, ขายแอลกอฮอล์ออนไลน์, หนี้นอกระบบ, หลอกไปทำงานต่างประเทศ, เอกสารปลอม และค้าประเวณีออนไลน์</p>
+            </div>
+            <div class="cat-card">
+                <h3>4. วาทกรรมสร้างความเกลียดชัง</h3>
+                <p style="font-size: 0.88rem;">Hate Speech ที่ใช้ภาพ/ข้อความดูถูก เหยียดหยาม โน้มน้าวให้เกิดความขัดแย้ง และความรุนแรงในวงกว้าง</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. กฎหมาย -->
+    <section id="law-section">
+        <h2 class="law-h2">⚖️ ข้อกฎหมายและประกาศที่เกี่ยวข้อง</h2>
+        <p>
+            การดำเนินการดังกล่าวอาศัยอำนาจตามกฎหมายและประกาศกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคมอย่างเป็นทางการ:
+        </p>
+        <div class="law-highlight">
+            <h3 style="color: var(--accent-gold); margin-bottom: 8px;">ชื่อประกาศอย่างเป็นทางการ:</h3>
+            <p style="margin-bottom: 10px;">
+                <em>"ประกาศกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม เรื่อง การยื่นคำร้องต่อศาลขอให้มีคำสั่งระงับการทำให้แพร่หลายหรือลบข้อมูลคอมพิวเตอร์ออกจากระบบคอมพิวเตอร์ ในกรณีที่มีเหตุจำเป็นเร่งด่วน พ.ศ. 2569"</em>
+            </p>
+            <ul>
+                <li><strong>ผู้ลงนาม:</strong> นายไชยชนก ชิดชอบ (รมว.ดีอี) เมื่อวันที่ 17 กรกฎาคม 2569</li>
+                <li><strong>วันบังคับใช้:</strong> มีผลบังคับใช้ทันทีตั้งแต่วันถัดจากวันประกาศในราชกิจจานุเบกษา</li>
+                <li><strong>กลไกทางกฎหมาย:</strong> มอบอำนาจให้ปลัดกระทรวงดีอีแต่งตั้งพนักงานเจ้าหน้าที่ ให้มีอำนาจรวบรวมพยานหลักฐานเพื่อยื่นฟ้องต่อศาลที่มีเขตอำนาจในกรณีเร่งด่วน และต้องรายงานให้รัฐมนตรีทราบทันที</li>
+            </ul>
+        </div>
+    </section>
+    
+    <!-- 3. ภาพประกอบข่าวเพิ่มเติม (ย้ายออกมาอยู่นอก Section กฎหมายเพื่อความสวยงาม) -->
+    <section id="gallery-section">
+        <h2 class="news-h2">📸 ภาพประกอบข่าวเพิ่มเติม</h2>
+        <div class="image-gallery">
+            <!-- เพิ่ม class clickable-img ให้รูปทั้งหมดที่ต้องการกดดูได้ -->
+            <img src="https://resource.nationtv.tv/uploads/images/contents/w1024/2026/07/XJJ03AKQrJmOGItriFUL.webp?x-image-process=style/lg-webp" alt="ภาพข่าว 1" class="clickable-img">
+            <img src="https://resource.nationtv.tv/uploads/images/contents/w1024/2026/07/Fp22JKTwpBXFMhrnuG4k.webp?x-image-process=style/lg-webp" alt="ภาพข่าว 2" class="clickable-img">
+            <img src="https://resource.nationtv.tv/uploads/images/contents/w1024/2026/07/ODHD1kvVv4y85uDzTvU2.webp?x-image-process=style/lg-webp" alt="ภาพข่าว 3" class="clickable-img">
+        </div>
+    </section>
+
+    <!-- 4. สรุปเนื้อหาทั้งหมด -->
+    <section id="summary-section">
+        <h2 class="summary-h2">📌 สรุปภาพรวมเนื้อหาข่าวและกฎหมาย</h2>
+        <div class="summary-box">
+            <p>
+                <strong>สรุปสั้น:</strong> กระทรวงดีอีออกประกาศทางกฎหมายฉบับใหม่เพื่อ <u>"ปลดล็อกความล่าช้า"</u> ในกระบวนการทางศาลแบบเดิม เมื่อเจอภัยไซเบอร์ร้ายแรง เช่น เว็บพนัน บุหรี่ไฟฟ้า หรือเนื้อหากระทบความมั่นคง เจ้าหน้าที่สามารถยื่นศาลขอสั่งลบ/บล็อกได้ทันที โดยไม่ต้องผ่านขั้นตอนซับซ้อนหลายชั้น เพื่อปกป้องประชาชนและระบบเศรษฐกิจดิจิทัลให้เท่าทันสถานการณ์วิกฤต
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 สรุปข่าวสารและข้อกฎหมายไซเบอร์ไทย</p>
+    </footer>
+
+</div>
+
+<!-- ส่วนของ Modal Popup สำหรับแสดงรูปภาพขยายใหญ่ -->
+<div id="imageModal" class="modal">
+    <span class="close-btn">&times;</span>
+    <img class="modal-content" id="expandedImg">
+</div>
+
+<!-- JavaScript สำหรับควบคุมการคลิกเพื่อขยายรูปภาพ -->
+<script>
+    // ดึงค่า Element ต่างๆ มาใช้งาน
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("expandedImg");
+    const closeBtn = document.querySelector(".close-btn");
+    const clickableImages = document.querySelectorAll(".clickable-img");
+
+    // วนลูปเพื่อใส่ Event ให้กับทุกรูปที่มี class "clickable-img"
+    clickableImages.forEach(img => {
+        img.addEventListener("click", function() {
+            modal.style.display = "flex";  // แสดง Modal
+            modalImg.src = this.src;       // ดึงที่อยู่รูปภาพ (src) จากรูปที่คลิกไปแสดงใน Modal
+        });
+    });
+
+    // ปิด Modal เมื่อกดปุ่มกากบาท (X)
+    closeBtn.addEventListener("click", function() {
+        modal.style.display = "none";
+    });
+
+    // ปิด Modal เมื่อคลิกที่พื้นที่สีดำ (นอกรูปภาพ)
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
